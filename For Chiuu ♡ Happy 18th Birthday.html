@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For Chiuu ♡ Happy 18th Birthday</title>
+<meta name="claude:search" content="A romantic, interactive birthday website for a girlfriend turning 18. It opens with an animated envelope, then shows a birthday cake with candles, confetti and balloons, and a scrolling timeline of a love story. Pastel pink and lavender glassmorphism look, like a digital love letter or fairytale.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff4f8;--bg2:#efe6ff;--bg3:#e3f1ff;--ink:#4a3560;--soft:#7d6a94;--pink:#ff9ec4;--lav:#b9a2f0;--blue:#a9d4ff;--card:rgba(255,255,255,.55);--edge:rgba(255,255,255,.8);--shadow:0 20px 50px rgba(160,120,200,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1a3a;--bg2:#1f1b3d;--bg3:#172a45;--ink:#fbeefa;--soft:#cdbbe6;--card:rgba(255,255,255,.09);--edge:rgba(255,255,255,.2);--shadow:0 20px 50px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg1:#2a1a3a;--bg2:#1f1b3d;--bg3:#172a45;--ink:#fbeefa;--soft:#cdbbe6;--card:rgba(255,255,255,.09);--edge:rgba(255,255,255,.2);--shadow:0 20px 50px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;font-weight:300;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed;overflow-x:hidden;min-height:100%}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2) 60%,var(--bg3));transition:opacity 1.4s ease,transform 1.4s ease,visibility 1.4s}
+#intro.gone{opacity:0;transform:scale(1.15);visibility:hidden}
+#intro h1{font-size:clamp(2rem,7vw,3.6rem);font-style:italic;line-height:1.15;max-width:14em;background:linear-gradient(90deg,#e86aa6,#9a7be0,#5ba8e8);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.6s both}
+.env{position:relative;width:min(300px,72vw);aspect-ratio:3/2;animation:bob 4s ease-in-out infinite;filter:drop-shadow(var(--shadow))}
+.env .back,.env .front{position:absolute;inset:0;border-radius:12px}
+.env .back{background:linear-gradient(#f5c8dc,#e3d2fb)}
+.env .letter{position:absolute;left:8%;right:8%;top:6%;height:80%;background:#fffdf8;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;color:#8b5fb0;transition:transform 1.1s .6s cubic-bezier(.3,1.2,.4,1);z-index:2}
+.env .front{z-index:3;background:linear-gradient(135deg,#ffe3ef 0 50%,transparent 50%),linear-gradient(225deg,#efe3ff 0 50%,transparent 50%);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .front::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#ffd9e8,#f3e6ff);clip-path:polygon(0 100%,50% 40%,100% 100%)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:4;background:linear-gradient(#ffd0e3,#f3c3dc);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease,z-index 0s .45s}
+.seal{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:5;display:grid;place-items:center;font-size:1.7rem;color:#fff;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ff8fb8,#d6407f);box-shadow:0 4px 14px rgba(214,64,127,.5);transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-55%) scale(1.05)}
+.btn{font:500 1rem Poppins,sans-serif;color:#fff;border:0;padding:15px 34px;border-radius:999px;cursor:pointer;background:linear-gradient(135deg,#f58bb8,#a98be8);box-shadow:0 10px 30px rgba(200,110,190,.45);transition:transform .3s,box-shadow .3s;animation:rise 1.6s .4s both}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 16px 38px rgba(200,110,190,.55)}
+.btn.ghost{animation:none;background:var(--card);color:var(--ink);border:1px solid var(--edge);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+/* main */
+main{position:relative;z-index:1;opacity:0;transition:opacity 1.6s .5s}
+main.show{opacity:1}
+section{padding:90px 22px;max-width:1000px;margin:0 auto;text-align:center}
+.hero h2{font-size:clamp(2.6rem,9vw,5.6rem);line-height:1;background:linear-gradient(90deg,#e86aa6,#9a7be0,#5ba8e8,#e86aa6);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+.hero .tag{letter-spacing:.35em;text-transform:uppercase;font-size:.75rem;color:var(--soft);margin-bottom:16px}
+.glass{background:var(--card);border:1px solid var(--edge);border-radius:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+.quote{max-width:560px;margin:34px auto 0;padding:22px 26px;font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-style:italic;line-height:1.5}
+.balloons{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.balloon{position:absolute;bottom:-120px;width:48px;height:60px;border-radius:50% 50% 48% 48%;opacity:.8;animation:float linear infinite}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:50px;background:rgba(150,120,180,.5)}
+/* cake */
+.cake{position:relative;width:240px;height:260px;margin:44px auto 20px;cursor:pointer;filter:drop-shadow(0 24px 24px rgba(160,100,180,.3));transition:transform .4s}
+.cake:hover{transform:scale(1.04) rotate(-1deg)}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 10px 10px}
+.t1{bottom:0;width:240px;height:84px;background:linear-gradient(#ffc2da,#f79cc0)}
+.t2{bottom:80px;width:180px;height:72px;background:linear-gradient(#e6d7ff,#c9b0f5)}
+.t3{bottom:148px;width:120px;height:58px;background:linear-gradient(#d6ecff,#a9d0f5);display:grid;place-items:center;font:600 1.7rem 'Cormorant Garamond',serif;color:#fff;text-shadow:0 2px 6px rgba(80,120,200,.5)}
+.tier::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;border-radius:14px 14px 50% 50%/14px 14px 100% 100%;background:#fff;opacity:.92}
+.plate{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);width:290px;height:16px;border-radius:50%;background:linear-gradient(#fff,#e8dcf5)}
+.candles{position:absolute;bottom:204px;left:50%;transform:translateX(-50%);display:flex;gap:26px}
+.candle{position:relative;width:10px;height:42px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 6px,#ff9ec4 6px 12px)}
+.flame{position:absolute;left:50%;bottom:100%;width:14px;height:24px;margin-left:-7px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(#fff,#ffd36e 50%,#ff9a5c);box-shadow:0 0 22px 8px rgba(255,200,100,.7);transform-origin:bottom;animation:flick .25s ease-in-out infinite alternate;transition:opacity .4s}
+.out .flame{opacity:0}
+.hint{font-size:.85rem;color:var(--soft);margin:30px 0 14px}
+/* timeline */
+.sec-title{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 50px}
+.tl{position:relative;padding:10px 0}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:linear-gradient(var(--pink),var(--lav),var(--blue))}
+.item{position:relative;width:50%;padding:0 38px 44px 0;text-align:right;opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+.item.in{opacity:1;transform:none}
+.item:nth-child(even){margin-left:50%;padding:0 0 44px 38px;text-align:left}
+.item::after{content:"♡";position:absolute;right:-14px;top:18px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#e8609a;font-size:.95rem;box-shadow:0 0 0 5px rgba(255,158,196,.35),0 0 18px var(--pink)}
+.item:nth-child(even)::after{right:auto;left:-14px}
+.card{padding:22px 24px;cursor:pointer;transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px) scale(1.02)}
+.chip{display:inline-block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#fff;padding:4px 14px;border-radius:99px;background:linear-gradient(90deg,#f58bb8,#a98be8);margin-bottom:10px}
+.card h3{font-size:1.7rem;margin-bottom:6px}
+.card p{margin:0;line-height:1.7;color:var(--soft);font-size:.95rem}
+.card .more{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s,opacity .6s,margin .6s;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--ink)}
+.card.open .more{max-height:140px;opacity:1;margin-top:12px}
+.item.today .card{border:1px solid var(--pink);box-shadow:0 0 40px rgba(255,158,196,.5)}
+/* finale */
+.final{padding:30px 26px;max-width:640px;margin:0 auto}
+.final h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:14px}
+.final p{line-height:1.9;color:var(--soft)}
+.sig{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.6rem;margin-top:18px;color:var(--ink)}
+footer{padding:20px 0 60px;text-align:center;color:var(--soft);font-size:.85rem}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes shine{to{background-position:200% center}}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.1) rotate(3deg)}}
+@keyframes float{from{transform:translateY(0) translateX(0)}50%{transform:translateY(-55vh) translateX(18px)}to{transform:translateY(-125vh) translateX(-10px)}}
+@media(max-width:700px){
+.tl::before{left:18px}
+.item,.item:nth-child(even){width:100%;margin-left:0;padding:0 0 36px 50px;text-align:left}
+.item::after,.item:nth-child(even)::after{left:4px;right:auto}
+section{padding:70px 18px}
+.cake{transform:scale(.88);margin:30px auto 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<canvas id="confetti"></canvas>
+
+<div id="intro">
+  <h1>A little universe, made just for you, Chiuu.</h1>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="letter">For My Pyaru cutie Diyu, mera cute baccha ! ♡</div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <div class="seal">♥</div>
+  </div>
+  <button class="btn" id="openBtn">Open Your Surprise ♡</button>
+</div>
+
+<main id="main">
+  <section class="hero" style="position:relative;padding-top:110px">
+    <div class="balloons" id="balloons"></div>
+    <div class="tag">18 · Princess · Chiuu</div>
+    <h2>Finally my princess is,<br> 18 !</h2>
+    <div class="cake" id="cake" title="Tap to blow the candles">
+      <div class="candles"><div class="candle"><div class="flame"></div></div><div class="candle"><div class="flame"></div></div><div class="candle"><div class="flame"></div></div></div>
+      <div class="tier t3">18</div><div class="tier t2"></div><div class="tier t1"></div><div class="plate"></div>
+    </div>
+    <p class="hint" id="hint">Tap the cake, make a wish, Diyu ✨</p>
+    <button class="btn ghost" id="party">Celebrate again 🎉</button>
+    <div class="glass quote">18 years of your existence, and I still feel lucky that our paths crossed. A very happy birthday baccha 😘. Thodu bada zalay aab baccha mera but you will be always my cutu little baal. Wish you all the best for your future baccha being an adult. I lobb uu my cutu so so so much 😘🎀💗 !! , keep growing bala always be happy and keep that cutu cutu smile on your face hamesha😘 ani Once again a very happy birthday my cuteness😘🎀🥹🥳 !</div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Our Fairytale</h2>
+    <p class="sub">Tap a card to read a little whisper ♡</p>
+    <div class="tl">
+      <div class="item"><div class="glass card"><span class="chip">Junior KG</span><h3>Two Little Kids</h3><p>Two little kids who didn't know what the future held.</p><div class="more">Tiny hands, tiny dreams, and a story quietly waiting to begin.</div></div></div>
+      <div class="item"><div class="glass card"><span class="chip">2nd Standard</span><h3>Deskmates</h3><p>Little classmates and deskmates.</p><div class="more">Sharing a bench, never knowing I was sitting next to my forever.</div></div></div>
+      <div class="item"><div class="glass card"><span class="chip">Growing Up</span><h3>Different Paths</h3><p>Different paths, different memories.</p><div class="more">Life took us in different directions, but never really far apart.</div></div></div>
+      <div class="item"><div class="glass card"><span class="chip">11th Standard</span><h3>Destiny Returned</h3><p>Destiny brought us back together.</p><div class="more">And this time, I knew exactly how special you were.</div></div></div>
+      <div class="item"><div class="glass card"><span class="chip">9 April 2025</span><h3>Officially Ours</h3><p>The day we officially became each other's.</p><div class="more">My favourite date in the whole calendar, Princess.</div></div></div>
+      <div class="item today"><div class="glass card"><span class="chip">Today</span><h3>Still Writing Forever</h3><p>Still writing our forever.</p><div class="more">Happy 18th, Chiuu. Every chapter with you is my favourite one.</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="glass final">
+      <h2>Happy Birthday, Chiuu ♡</h2>
+      <p>You make ordinary days feel like fairytales. Aj mere liye bohot khush ka din hai baba my princess you Chiuu came to this word.</p>
+      <div class="sig">Forever yours ♡</div>
+    </div>
+  </section>
+  <footer>Made with all my heart, for My pretty cutu princess ❤️🎀</footer>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+/* background particles */
+var fx=$('fx'),c=fx.getContext('2d'),W,H,P=[];
+function size(){W=fx.width=innerWidth;H=fx.height=innerHeight}
+size();addEventListener('resize',size);
+var cols=['#ff9ec4','#b9a2f0','#a9d4ff','#ffd6e8'];
+for(var i=0;i<45;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*3+1,s:Math.random()*.5+.15,d:Math.random()*6,h:Math.random()<.35,c:cols[i%4]});
+function heart(x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y,x-s,y,x-s,y+s*.35);c.bezierCurveTo(x-s,y+s*.8,x,y+s*1.0,x,y+s*1.3);c.bezierCurveTo(x,y+s*1.0,x+s,y+s*.8,x+s,y+s*.35);c.bezierCurveTo(x+s,y,x,y,x,y+s*.3);c.fill()}
+function loop(t){c.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t/1500+p.d)*.3;if(p.y<-20){p.y=H+20;p.x=Math.random()*W}
+c.globalAlpha=.55;c.fillStyle=p.c;c.shadowColor=p.c;c.shadowBlur=12;
+if(p.h)heart(p.x,p.y,p.r*3.2);else{c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}});
+c.globalAlpha=1;c.shadowBlur=0;requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+/* confetti */
+var cv=$('confetti'),cx=cv.getContext('2d'),C=[],run=false;
+function csize(){cv.width=innerWidth;cv.height=innerHeight}csize();addEventListener('resize',csize);
+function burst(n){for(var i=0;i<n;i++)C.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.45,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,w:Math.random()*8+5,h:Math.random()*5+3,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[Math.floor(Math.random()*4)],l:1});
+if(!run){run=true;requestAnimationFrame(cf)}}
+function cf(){cx.clearRect(0,0,cv.width,cv.height);C=C.filter(function(p){return p.y<cv.height+20&&p.l>0});
+C.forEach(function(p){p.vy+=.28;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.l-=.0035;cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
+if(C.length)requestAnimationFrame(cf);else run=false}
+/* balloons */
+var bw=$('balloons'),bc=['#ffb3d1','#cdb8f7','#b6dcff','#ffd9e8','#e3d4ff'];
+for(var i=0;i<9;i++){var b=document.createElement('div');b.className='balloon';b.style.left=(i*11+Math.random()*6)+'%';b.style.background='radial-gradient(circle at 30% 30%,#fff9,'+bc[i%5]+')';b.style.animationDuration=(14+Math.random()*10)+'s';b.style.animationDelay=(-Math.random()*14)+'s';bw.appendChild(b)}
+/* open envelope */
+$('openBtn').onclick=function(){
+$('env').classList.add('open');$('openBtn').style.opacity=0;$('openBtn').style.pointerEvents='none';
+setTimeout(function(){$('intro').classList.add('gone');$('main').classList.add('show');burst(140)},2100)};
+/* cake */
+var cake=$('cake'),hint=$('hint');
+cake.onclick=function(){var out=cake.classList.toggle('out');
+hint.textContent=out?'Wish made. May every single one come true, Princess ♡':'Tap the cake, make a wish, Diyu ✨';
+if(out)burst(160)};
+$('party').onclick=function(){burst(180)};
+/* timeline */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.2});
+document.querySelectorAll('.item').forEach(function(i){io.observe(i)});
+document.querySelectorAll('.card').forEach(function(k){k.onclick=function(){k.classList.toggle('open')}});
+})();
+</script>
+</body>
+</html>
